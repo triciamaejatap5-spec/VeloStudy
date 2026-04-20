@@ -1,0 +1,7 @@
+{
+  "name": "Velo Study Pro",
+  "description": "A sophisticated micro-learning app for commuters with Pro features: offline persistence, unlimited AI quizzes, and premium document viewing.",
+  "requestFramePermissions": [
+    "geolocation"
+  ]
+}

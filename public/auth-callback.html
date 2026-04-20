@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Authenticating | Velo Study</title>
+    <style>
+        body {
+            background-color: #050505;
+            color: white;
+            font-family: sans-serif;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            height: 100vh;
+            margin: 0;
+        }
+        .loader {
+            border: 3px border-velo-accent border-t-transparent rounded-full w-8 h-8 animate-spin;
+            /* Using inline-style because Tailwing isn't here */
+            border: 3px solid rgba(255, 255, 255, 0.1);
+            border-top-color: #00E5FF; /* Velo accent color approximation */
+            border-radius: 50%;
+            width: 30px;
+            height: 30px;
+            animation: spin 1s linear infinite;
+        }
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+    </style>
+</head>
+<body>
+    <div style="text-align: center;">
+        <div class="loader" style="margin: 0 auto 20px;"></div>
+        <p style="font-size: 14px; font-weight: bold; text-transform: uppercase; letter-spacing: 0.1em;">Finalizing Login...</p>
+    </div>
+
+    <!-- Load Supabase from CDN to process the session in the popup -->
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script>
+        // Use the same credentials as in supabaseClient.js
+        const SUPABASE_URL = "https://faonelmriqlvgcticlsx.supabase.co";
+        const SUPABASE_PUBLIC_KEY = "sb_publishable_eXVoMqmHb6VOBet4NSgztA_xHtXPfa6";
+        
+        // Supabase CDN adds 'supabase' to window
+        const client = supabase.createClient(SUPABASE_URL, SUPABASE_PUBLIC_KEY, {
+            auth: {
+                storageKey: 'velo-auth-token',
+                persistSession: true,
+                detectSessionInUrl: true 
+            }
+        });
+
+        // The hash in the URL is automatically detected on init when detectSessionInUrl is true
+        // but we'll wait a bit for it to process
+        setTimeout(() => {
+            if (window.opener) {
+              window.opener.postMessage({ type: 'OAUTH_SUCCESS' }, window.location.origin);
+            }
+            window.close();
+        }, 1500);
+    </script>
+</body>
+</html>
